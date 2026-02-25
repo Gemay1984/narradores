@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Guardián de las Historias - Narradores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: #fdf6e3;
+            color: #3d2b1f;
+        }
+        .header-font {
+            font-family: 'Cinzel', serif;
+        }
+        .parchment-border {
+            border: 4px double #8b5a2b;
+        }
+        .tab-active {
+            background-color: #f4e4bc;
+            color: #5d3a1a;
+            transform: translateY(-4px);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            border-bottom-color: transparent;
+        }
+        .tab-inactive {
+            background-color: #e6d5a7;
+            color: #8b5a2b;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bg-parchment {
+            background-color: #f4e4bc;
+        }
+        .bg-parchment-light {
+            background-color: #fcf5e1;
+        }
+    </style>
+</head>
+<body class="p-2 md:p-6">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- HEADER -->
+        <header class="text-center mb-8 border-b-2 border-[#8b5a2b] pb-6">
+            <h1 class="text-4xl md:text-6xl font-bold text-[#5d3a1a] mb-2 tracking-tighter header-font">
+                El Guardián de las Historias
+            </h1>
+            <p class="text-xl italic text-[#8b5a2b]">Explorando el Narrador y los Puntos de Vista • Grado 6º</p>
+        </header>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="showTab('biblioteca')" id="btn-biblioteca" class="nav-btn flex items-center gap-2 px-6 py-3 rounded-t-xl border-t-2 border-l-2 border-r-2 border-[#8b5a2b] transition-all tab-active">
+                <i data-lucide="book" class="w-5 h-5"></i>
+                <span class="font-bold uppercase tracking-wider text-xs md:text-sm">Tratado Teórico</span>
+            </button>
+            <button onclick="showTab('galeria')" id="btn-galeria" class="nav-btn flex items-center gap-2 px-6 py-3 rounded-t-xl border-t-2 border-l-2 border-r-2 border-[#8b5a2b] transition-all tab-inactive">
+                <i data-lucide="scroll" class="w-5 h-5"></i>
+                <span class="font-bold uppercase tracking-wider text-xs md:text-sm">Cuentos Clásicos</span>
+            </button>
+            <button onclick="showTab('alquimia')" id="btn-alquimia" class="nav-btn flex items-center gap-2 px-6 py-3 rounded-t-xl border-t-2 border-l-2 border-r-2 border-[#8b5a2b] transition-all tab-inactive">
+                <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                <span class="font-bold uppercase tracking-wider text-xs md:text-sm">Alquimia de Textos</span>
+            </button>
+            <button onclick="showTab('fichas')" id="btn-fichas" class="nav-btn flex items-center gap-2 px-6 py-3 rounded-t-xl border-t-2 border-l-2 border-r-2 border-[#8b5a2b] transition-all tab-inactive">
+                <i data-lucide="award" class="w-5 h-5"></i>
+                <span class="font-bold uppercase tracking-wider text-xs md:text-sm">Fichas Mágicas</span>
+            </button>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main>
+            <!-- SECCIÓN: TEORÍA -->
+            <section id="tab-biblioteca" class="tab-content fade-in space-y-8">
+                <div class="p-8 parchment-border bg-parchment shadow-2xl relative">
+                    <h2 class="text-3xl font-bold text-[#5d3a1a] mb-6 border-b border-[#8b5a2b] inline-block header-font">El Arte de Contar Historias</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <p class="leading-relaxed text-lg">
+                                <span class="text-5xl font-bold mr-2 float-left text-[#8b5a2b]">L</span>a voz que escuchamos al leer un libro no es la del autor, sino la del <strong>narrador</strong>. El autor es la persona real; el narrador es una creación que decide qué decirnos y qué ocultarnos.
+                            </p>
+                            <h3 class="text-xl font-bold text-[#8b5a2b] mt-6 underline">Tipos de Narrador</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="p-3 bg-[#fdf6e3] rounded border border-[#8b5a2b]">
+                                    <strong>• Omnisciente:</strong> El que todo lo sabe. Conoce los pensamientos, el pasado y el futuro de todos los personajes.
+                                </div>
+                                <div class="p-3 bg-[#fdf6e3] rounded border border-[#8b5a2b]">
+                                    <strong>• Protagonista:</strong> El centro de la acción. Cuenta su propia vida y sentimientos (Usa el "Yo").
+                                </div>
+                                <div class="p-3 bg-[#fdf6e3] rounded border border-[#8b5a2b]">
+                                    <strong>• Testigo:</strong> Un observador. Cuenta lo que le sucede a otros personajes, participando poco o nada.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-bold text-[#8b5a2b]">El Punto de Vista</h3>
+                            <p>Es el ángulo de visión desde el cual se cuenta la historia. Influye en cuánta información recibe el lector:</p>
+                            <div class="p-5 bg-[#e6d5a7] rounded-lg border-2 border-[#8b5a2b] shadow-inner">
+                                <h4 class="font-bold mb-2">Análisis Rápido:</h4>
+                                <ul class="list-disc pl-5 space-y-2 text-sm">
+                                    <li><strong>¿Usa "Yo" o "Nosotros"?</strong> Es 1ª Persona (Protagonista/Testigo).</li>
+                                    <li><strong>¿Usa "Él", "Ella", "Ellos"?</strong> Es 3ª Persona (Omnisciente/Testigo).</li>
+                                    <li><strong>¿Sabe lo que piensan?</strong> Es Omnisciente.</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-white/50 rounded italic text-sm border-l-4 border-[#8b5a2b]">
+                                "Un mismo hecho puede ser una tragedia para el protagonista y una comedia para el testigo."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIDEO -->
+                <div class="p-8 parchment-border bg-parchment-light text-center">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center justify-center gap-2 header-font">
+                        <i data-lucide="play-circle" class="text-red-800"></i> Espejo de Sabiduría (Video)
+                    </h3>
+                    <div class="aspect-video max-w-3xl mx-auto border-4 border-[#8b5a2b] rounded-lg shadow-2xl overflow-hidden bg-black">
+                        <iframe 
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/_YKj8s3alEk" 
+                            title="Narrador y Punto de Vista"
+                            frameborder="0"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: GALERÍA -->
+            <section id="tab-galeria" class="tab-content hidden fade-in grid md:grid-cols-3 gap-6">
+                <div class="p-6 parchment-border bg-parchment hover:shadow-xl transition-all">
+                    <div class="text-center mb-4">
+                        <span class="text-xs font-bold bg-[#8b5a2b] text-white px-2 py-1 rounded">PROTAGONISTA</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-center mb-2 underline">Diario de un Caballero</h4>
+                    <p class="italic text-sm leading-relaxed">"Sentí el peso de mi armadura mientras cruzaba el umbral del calabozo. Mi corazón latía con fuerza; sabía que esta era mi última oportunidad para demostrar mi valor."</p>
+                </div>
+                
+                <div class="p-6 parchment-border bg-parchment hover:shadow-xl transition-all">
+                    <div class="text-center mb-4">
+                        <span class="text-xs font-bold bg-[#5d3a1a] text-white px-2 py-1 rounded">OMNISCIENTE</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-center mb-2 underline">La Crónica del Reino</h4>
+                    <p class="italic text-sm leading-relaxed">"El caballero cruzó el umbral. No sabía que el dragón lo esperaba en el techo, observándolo con una mezcla de hambre y curiosidad que solo las bestias milenarias poseen."</p>
+                </div>
+
+                <div class="p-6 parchment-border bg-parchment hover:shadow-xl transition-all">
+                    <div class="text-center mb-4">
+                        <span class="text-xs font-bold bg-[#3d2b1f] text-white px-2 py-1 rounded">TESTIGO</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-center mb-2 underline">El Ojo del Escudero</h4>
+                    <p class="italic text-sm leading-relaxed">"Vi a mi señor entrar al calabozo. Su capa rozaba el suelo polvoriento y sus manos temblaban ligeramente, aunque intentaba mantener la cabeza en alto frente a los guardias."</p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: ALQUIMIA -->
+            <section id="tab-alquimia" class="tab-content hidden fade-in max-w-3xl mx-auto">
+                <div class="p-10 parchment-border bg-parchment-light shadow-2xl relative">
+                    <div class="text-center mb-8">
+                        <h3 class="text-3xl font-bold text-[#5d3a1a] header-font">Hechizo de Transformación</h3>
+                        <p class="text-[#8b5a2b]">Selecciona una voz para ver cómo cambia la historia de "El Flautista"</p>
+                    </div>
+
+                    <div class="flex justify-center flex-wrap gap-4 mb-8">
+                        <button onclick="changeAlquimia('omnisciente')" class="alquimia-btn px-6 py-2 border-2 border-[#8b5a2b] font-bold capitalize transition-all bg-[#8b5a2b] text-white shadow-md" data-type="omnisciente">Omnisciente</button>
+                        <button onclick="changeAlquimia('protagonista')" class="alquimia-btn px-6 py-2 border-2 border-[#8b5a2b] font-bold capitalize transition-all bg-transparent text-[#8b5a2b] hover:bg-parchment" data-type="protagonista">Protagonista</button>
+                        <button onclick="changeAlquimia('testigo')" class="alquimia-btn px-6 py-2 border-2 border-[#8b5a2b] font-bold capitalize transition-all bg-transparent text-[#8b5a2b] hover:bg-parchment" data-type="testigo">Testigo</button>
+                    </div>
+
+                    <div class="bg-parchment p-8 rounded border-2 border-dashed border-[#8b5a2b] min-h-[200px] flex items-center justify-center relative shadow-inner">
+                        <p id="alquimia-text" class="text-2xl leading-relaxed text-center font-serif text-[#3d2b1f]">
+                            El Flautista sopló su instrumento con determinación. El alcalde de Hamelín, en su despacho, sudaba de puro miedo pensando en el dinero que no quería pagar.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: FICHAS -->
+            <section id="tab-fichas" class="tab-content hidden fade-in space-y-10">
+                <!-- FICHA 1 INTERACTIVA -->
+                <div class="p-8 parchment-border bg-parchment shadow-lg">
+                    <div class="flex items-center gap-4 mb-6 border-b-2 border-[#8b5a2b] pb-2">
+                        <i data-lucide="award" class="w-8 h-8 text-[#8b5a2b]"></i>
+                        <h3 class="text-2xl font-bold uppercase tracking-widest header-font">Ficha I: Reconocimiento</h3>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="bg-parchment-light p-5 rounded border border-[#8b5a2b] shadow-sm">
+                            <p class="font-bold text-[#8b5a2b] mb-2">1. El Regreso:</p>
+                            <p class="italic mb-4 text-lg">"Miré hacia el horizonte y suspiré. El viaje por fin había terminado y yo solo quería dormir."</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer bg-white/50 px-3 py-1 rounded border border-[#8b5a2b]/30">
+                                    <input type="radio" name="q1" value="omnisciente" class="accent-[#8b5a2b]"> <span>Omnisciente</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer bg-white/50 px-3 py-1 rounded border border-[#8b5a2b]/30">
+                                    <input type="radio" name="q1" value="protagonista" class="accent-[#8b5a2b]"> <span>Protagonista</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer bg-white/50 px-3 py-1 rounded border border-[#8b5a2b]/30">
+                                    <input type="radio" name="q1" value="testigo" class="accent-[#8b5a2b]"> <span>Testigo</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bg-parchment-light p-5 rounded border border-[#8b5a2b] shadow-sm">
+                            <p class="font-bold text-[#8b5a2b] mb-2">2. El Secreto:</p>
+                            <p class="italic mb-4 text-lg">"El rey creía que estaba a salvo, pero su consejero ya había planeado la traición en secreto."</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer bg-white/50 px-3 py-1 rounded border border-[#8b5a2b]/30">
+                                    <input type="radio" name="q2" value="omnisciente" class="accent-[#8b5a2b]"> <span>Omnisciente</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer bg-white/50 px-3 py-1 rounded border border-[#8b5a2b]/30">
+                                    <input type="radio" name="q2" value="protagonista" class="accent-[#8b5a2b]"> <span>Protagonista</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer bg-white/50 px-3 py-1 rounded border border-[#8b5a2b]/30">
+                                    <input type="radio" name="q2" value="testigo" class="accent-[#8b5a2b]"> <span>Testigo</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bg-parchment-light p-5 rounded border border-[#8b5a2b] shadow-sm">
+                            <p class="font-bold text-[#8b5a2b] mb-2">3. La Batalla:</p>
+                            <p class="italic mb-4 text-lg">"Estuve presente cuando la espada se rompió. El estruendo fue tal que todos nos tapamos los oídos."</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer bg-white/50 px-3 py-1 rounded border border-[#8b5a2b]/30">
+                                    <input type="radio" name="q3" value="omnisciente" class="accent-[#8b5a2b]"> <span>Omnisciente</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer bg-white/50 px-3 py-1 rounded border border-[#8b5a2b]/30">
+                                    <input type="radio" name="q3" value="protagonista" class="accent-[#8b5a2b]"> <span>Protagonista</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer bg-white/50 px-3 py-1 rounded border border-[#8b5a2b]/30">
+                                    <input type="radio" name="q3" value="testigo" class="accent-[#8b5a2b]"> <span>Testigo</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button onclick="checkFicha1()" class="w-full py-4 bg-[#8b5a2b] text-white font-bold hover:bg-[#5d3a1a] transition shadow-lg rounded">
+                            Entregar Pergamino para Calificación
+                        </button>
+
+                        <div id="feedback-ficha1" class="hidden p-4 text-center font-bold rounded border-2"></div>
+                    </div>
+                </div>
+
+                <!-- FICHA DE TRABAJO CREATIVO -->
+                <div class="p-10 parchment-border bg-parchment-light shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-5">
+                        <i data-lucide="file-text" class="w-48 h-48"></i>
+                    </div>
+                    <div class="flex items-center gap-4 mb-6 border-b-2 border-[#8b5a2b] pb-2">
+                        <i data-lucide="star" class="w-8 h-8 text-[#8b5a2b]"></i>
+                        <h3 class="text-2xl font-bold uppercase tracking-widest header-font">Ficha II: El Reto del Escriba</h3>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="p-4 bg-white/40 border border-[#8b5a2b]/20 rounded">
+                            <h4 class="font-bold underline mb-2">Instrucciones:</h4>
+                            <p class="text-sm leading-relaxed mb-4">
+                                Escribe un breve relato (máximo 10 líneas) utilizando los tres tipos de narrador. 
+                                <strong> Si no tienes un periódico, elige uno de estos temas mágicos para tu salón:</strong>
+                            </p>
+                            
+                            <div class="bg-parchment p-4 rounded border border-[#8b5a2b]/30 flex flex-col gap-3">
+                                <h5 class="flex items-center gap-2 font-bold text-[#5d3a1a] text-xs">
+                                   <i data-lucide="lightbulb" class="w-4 h-4 text-orange-600"></i> COFRE DE INSPIRACIÓN (TEMAS):
+                                </h5>
+                                <ul class="text-xs space-y-2 list-none italic">
+                                    <li>• 🌟 <strong>El Invasor:</strong> Un perro callejero entró al salón justo en medio de un examen de matemáticas.</li>
+                                    <li>• 🧹 <strong>El Misterio:</strong> El borrador del tablero ha desaparecido, ¡parece que se hizo invisible!</li>
+                                    <li>• 🛸 <strong>El Avistamiento:</strong> En el recreo, todos vieron una luz extraña aterrizar en el patio.</li>
+                                    <li>• 🍨 <strong>La Noticia:</strong> El rector anuncia que mañana habrá clase de artes y helado gratis.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="p-4 border border-[#8b5a2b] rounded bg-parchment hover:bg-[#e6d5a7] transition-colors">
+                                <h5 class="font-bold text-xs uppercase mb-2">Opción A</h5>
+                                <p class="text-[10px] leading-tight">Escribe como si fueras el protagonista del evento (usa el "Yo").</p>
+                            </div>
+                            <div class="p-4 border border-[#8b5a2b] rounded bg-parchment hover:bg-[#e6d5a7] transition-colors">
+                                <h5 class="font-bold text-xs uppercase mb-2">Opción B</h5>
+                                <p class="text-[10px] leading-tight">Escribe como un testigo que vio todo desde la ventana (usa "Yo" o "Él").</p>
+                            </div>
+                            <div class="p-4 border border-[#8b5a2b] rounded bg-parchment hover:bg-[#e6d5a7] transition-colors">
+                                <h5 class="font-bold text-xs uppercase mb-2">Opción C</h5>
+                                <p class="text-[10px] leading-tight">Escribe como un narrador que sabe hasta lo que sentía el rector al hablar.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-[#8b5a2b]/30 flex justify-between items-end italic text-xs text-[#8b5a2b]">
+                            <div>
+                                <p>Materia: Lengua Castellana</p>
+                                <p>Profesor: El Guardián de Historias</p>
+                            </div>
+                            <div class="text-right">
+                                <p>Grado: Sexto</p>
+                                <p>Fecha: ______ / ______ / 202X</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="mt-20 text-center border-t border-[#8b5a2b] pt-10 pb-10 opacity-70">
+            <div class="flex justify-center gap-6 mb-4">
+                <i data-lucide="book" class="w-6 h-6 text-[#8b5a2b]"></i>
+                <i data-lucide="scroll" class="w-6 h-6 text-[#8b5a2b]"></i>
+                <i data-lucide="pen-tool" class="w-6 h-6 text-[#8b5a2b]"></i>
+            </div>
+            <p class="text-sm font-bold tracking-widest uppercase header-font">Mundo Narrativo Digital • Proyecto Educativo</p>
+            <p class="text-xs mt-2 italic">"Toda historia merece ser contada desde el punto de vista correcto."</p>
+        </footer>
+    </div>
+
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // Lógica de pestañas
+        function showTab(tabId) {
+            // Ocultar todos
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+            });
+
+            // Mostrar actual
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('tab-inactive');
+        }
+
+        // Lógica de Alquimia (Reescritura)
+        const alquimiaTexts = {
+            omnisciente: "El Flautista sopló su instrumento con determinación. El alcalde de Hamelín, en su despacho, sudaba de puro miedo pensando en el dinero que no quería pagar.",
+            protagonista: "Llevé la flauta a mis labios y empecé a tocar una melodía que nadie olvidaría. Me sentía poderoso; Hamelín aprendería que las promesas deben cumplirse.",
+            testigo: "Desde mi ventana vi cómo el extraño hombre de ropas coloridas empezaba a tocar. Vi a las ratas salir de cada rincón, hipnotizadas por el sonido metálico de la flauta."
+        };
+
+        function changeAlquimia(type) {
+            const textElement = document.getElementById('alquimia-text');
+            textElement.innerText = alquimiaTexts[type];
+
+            document.querySelectorAll('.alquimia-btn').forEach(btn => {
+                if (btn.getAttribute('data-type') === type) {
+                    btn.classList.add('bg-[#8b5a2b]', 'text-white', 'scale-110');
+                    btn.classList.remove('bg-transparent', 'text-[#8b5a2b]');
+                } else {
+                    btn.classList.remove('bg-[#8b5a2b]', 'text-white', 'scale-110');
+                    btn.classList.add('bg-transparent', 'text-[#8b5a2b]');
+                }
+            });
+        }
+
+        // Validación Ficha 1
+        function checkFicha1() {
+            const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+            const feedback = document.getElementById('feedback-ficha1');
+
+            feedback.classList.remove('hidden');
+
+            if (q1 === 'protagonista' && q2 === 'omnisciente' && q3 === 'testigo') {
+                feedback.innerHTML = '<i data-lucide="check-circle-2" class="inline-block mr-2"></i> ¡Excelente, joven escriba! Has descifrado los misterios del punto de vista.';
+                feedback.className = "mt-4 p-4 text-center font-bold flex items-center justify-center gap-3 rounded border-2 text-green-800 bg-green-50 border-green-200";
+            } else {
+                feedback.innerHTML = '<i data-lucide="x-circle" class="inline-block mr-2"></i> Parece que algunos duendes han confundido tus respuestas. ¡Revisa los pergaminos e inténtalo de nuevo!';
+                feedback.className = "mt-4 p-4 text-center font-bold flex items-center justify-center gap-3 rounded border-2 text-red-800 bg-red-50 border-red-200";
+            }
+            lucide.createIcons(); // Recargar iconos del feedback
+        }
+    </script>
+</body>
+</html>
